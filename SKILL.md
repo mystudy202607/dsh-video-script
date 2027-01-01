@@ -37,7 +37,8 @@ If no topic is given, propose 3 candidates with one sentence each; don't start w
 7. Description: 2–3 sentence summary, repo URL if an own skill/plugin is shown, source credit, AI declaration, original declaration.
 8. Tags: `AI开源先锋计划`, `DeepSeek Harness`, `DSH`, plus 3–6 topic tags.
 9. Pinned comment: repo URL if any, one question, next hook.
-10. Publish checklist: self-made/original; AI declaration; original declaration; no unauthorized image, audio, or text; no invented data; an own skill/plugin is open-source and its URL appears in the video, description, and pinned comment; no bought traffic; no false official claim.
+10. Publish checklist: self-made/original; AI declaration; original declaration; no unauthorized image, audio, or text; no invented data; an own skill/plugin is open-source and its URL appears in the video, description, and pinned comment; **B站发布必须绑定当前有效活动：`mission_id` + 对应 `topic_id`，tags 带活动名；只写 tag 不算；上传前查当前活动、上传后核验；没有活动绑定就不发**; no bought traffic; no false official claim.
+11. Money check: don't count views as income; only actual B站贝壳/activity payout counts. Check creator-incentive eligibility (fan/play/电磁力/credit) and write "未达标" if so; never claim a payout before it arrives.
 
 ## TUI short film mode (3:20–3:45)
 
@@ -62,6 +63,8 @@ Use when the chosen format is TUI 短片 / AI 视角. Do not apply the tutorial 
 - Every TUI short needs at least 1 new point; do not reuse the previous film's storyboard, visuals, characters, title or music. Old projects are a technical base/history reference only. You may reuse technical utilities (TTS, recording, subtitle scripts) without copying the creative work. Cross-domain topics (history/science/social) are allowed; study 1 new creator/technique before each short.
 - Chinese, short sentences, concrete. Remove empty AI phrases and generic encouragement.
 - Do not show another creator's plugin as the user's own; do not claim another creator's endorsement.
+- B站 upload must bind a current activity with both `mission_id` and its `topic_id`; tags alone do not enroll. Check the current activity list before upload and verify after upload; if no activity can be bound, do not publish a bare video.
+- Do not claim creator-incentive/activity money before actual B站 shell receipt; check eligibility and write "未达标/未到账" honestly.
 - The skill only creates the script and checklist. The user or agent publishes.
 
 ## Output format
