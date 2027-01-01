@@ -1,6 +1,6 @@
 ---
 name: dsh-video-script
-description: "把 B 站选题做成视频脚本卡：教程/工作记忆 2:35–2:50，或 TUI 短片 3:20–3:45。教程输出钩子、主体、证据、限制、下期钩子；TUI 模式先研究 2–3 个同风格视频的简介/开源仓库/音乐/工具，再输出分镜、credits 和发布检查。用于 DeepSeek Harness 实战、开源项目拆解、AI 学习实验、插件/skill 演示、TUI 短片。"
+description: "把 B 站选题做成视频脚本卡：教程/工作记忆 2:35–2:50，或 TUI 短片 3:20–3:45（前期低成本 1080p）。教程输出钩子、主体、证据、限制、下期钩子；TUI 模式先研究 2–3 个同风格视频的简介/开源仓库/音乐/工具，再输出分镜、credits 和发布检查。用于 DeepSeek Harness 实战、开源项目拆解、AI 学习实验、插件/skill 演示、TUI 短片。"
 ---
 
 # DSH Video Script
@@ -47,7 +47,7 @@ Use when the chosen format is TUI 短片 / AI 视角. Do not apply the tutorial 
 2. Learn a pattern, not a copy: no Mili/`world.execute(me)`/`world.search(you)` or other reference music/lyrics; no reference characters, art, titles, or exact storyboards. No-license repos are study-only; MIT repos keep copyright/license/attribution; CC BY-NC-SA art is non-commercial/share-alike and must not be used in monetized content.
 3. Music: only user-approved `AI背景音乐` or CC0/licensed audio; write track, artist, license, source. If music license is unknown, mark “待验证” and do not publish.
 4. Story beats (skeleton, adjust to the music): 0:00–0:15 TUI boot/hook; 0:15–1:10 setup; 1:10–2:10 turn; 2:10–3:10 climax; 3:10–3:45 credits/next hook. Keep one core idea; don't pad.
-5. Visual: code-rendered TUI (Canvas 2D/WebGL/SVG/HTML + headless browser + FFmpeg), DSH/terminal UI, AI voice, no stock footage; 1080p default, 4K60 optional only if render time allows; 1 hour human work max. AI image/video must be disclosed and licensed.
+5. Visual: code-rendered TUI (Canvas 2D/WebGL/SVG/HTML + headless browser + FFmpeg), DSH/terminal UI, AI voice, no stock footage; **前期 1080p 是标准**; 4K60 only if extra cost is negligible and it does not push past 1 hour; if 4K is much more expensive or slower than 1080p, use 1080p; no paid GPU/extra API/asset purchases to chase 4K; reuse existing local 1080p TUI projects if present. AI image/video must be disclosed and licensed.
 6. Credits are part of the deliverable: music (title/artist/license/source), code repo/license, AI models/tools, characters/art license, inspiration BVIDs, “非官方/与谁无关”, flashing warning if any, original + AI declarations. Put them in the video end, description, and pinned comment/credits block.
 7. Open-source: own TUI code/prompts under MIT; use open-source repos with license and attribution; never claim a reference repo as your own. If the user's own skill/plugin appears, follow the existing open-source URL rule.
 8. Output: reference table (what to learn / what not to copy), 8-field production card, claim/evidence, beats, credits, three titles, cover, description, tags, pinned comment, checklist. Mark missing licenses/evidence as blockers.
@@ -58,6 +58,7 @@ Use when the chosen format is TUI 短片 / AI 视角. Do not apply the tutorial 
 - If an own skill/plugin is shown: it must be open-source, installable, and tested. Say “已开源”; put the repo URL in the video picture, description, and pinned comment. If it is not finished, tested, or open-sourced, do not present it as released.
 - Tutorial/work-memory: keep 2:35–2:50. TUI short film: keep 3:20–3:45 (default 3:20–3:40). If the topic needs a longer tutorial, output a short hook plus a separate long-form outline; do not pad.
 - TUI short film: no Mili/reference music/lyrics/characters/art/titles; no unlicensed music/art/code; credits and source links are mandatory; 4K60 is optional, not a promise.
+- Low cost comes first: 1080p is enough for early TUI shorts. Do not pay for 4K, rent a GPU, buy extra API credit, or extend past 1 hour human work; if 4K costs noticeably more than 1080p, stay 1080p. Reuse the user's own 1080p TUI projects/templates before building from scratch.
 - Chinese, short sentences, concrete. Remove empty AI phrases and generic encouragement.
 - Do not show another creator's plugin as the user's own; do not claim another creator's endorsement.
 - The skill only creates the script and checklist. The user or agent publishes.
