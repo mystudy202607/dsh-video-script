@@ -1,19 +1,21 @@
 ---
 name: dsh-video-script
-description: "把 B 站选题做成 2:35–2:50 视频脚本卡：3 秒钩子、3 段主体、证据、限制、下期钩子，并生成标题、封面字、简介、标签、置顶评论和发布检查。用于 DeepSeek Harness 实战、开源项目拆解、AI 学习实验、插件/skill 演示。"
+description: "把 B 站选题做成视频脚本卡：教程/工作记忆 2:35–2:50，或 TUI 短片 3:20–3:45。教程输出钩子、主体、证据、限制、下期钩子；TUI 模式先研究 2–3 个同风格视频的简介/开源仓库/音乐/工具，再输出分镜、credits 和发布检查。用于 DeepSeek Harness 实战、开源项目拆解、AI 学习实验、插件/skill 演示、TUI 短片。"
 ---
 
 # DSH Video Script
 
-Use when the user wants a B站 video script, a production card, or a pre-publish check. This skill turns a topic or asset into a 2:35–2:50 short-video script. It does not publish.
+Use when the user wants a B站 video script, a production card, or a pre-publish check. This skill turns a topic or asset into a 2:35–2:50 tutorial script or a 3:20–3:45 TUI short-film script. It does not publish.
 
 ## Inputs
 
 Ask only for what is missing:
 
 - Topic or asset, column, target audience.
+- Format: 教程/工作记忆 (2:35–2:50) or TUI 短片 (3:20–3:45); default is tutorial. If TUI, read the user's `B站TUI短片_参考库.md` if present, and ask for the reference BVIDs/repos if not in the file.
 - Real evidence: files, URLs, results, screenshots.
 - Own skill/plugin repo URL, if it is shown.
+- Music/audio source and license for TUI mode; art/character source and license.
 - Target length, activity, title preference.
 - Previous video's 48h data, if available.
 
@@ -21,7 +23,7 @@ If no topic is given, propose 3 candidates with one sentence each; don't start w
 
 ## Workflow
 
-1. Pick one column. If the previous video used the same column, switch to a different one.
+1. Pick one column and format. If the previous video used the same column, switch to a different one. Tutorial/work-memory uses the timecodes below; TUI short film uses the TUI mode below.
 2. Write one falsifiable claim. List 2–3 evidence items. Missing evidence gets marked “待验证”; never invent.
 3. Output the 8-field card: 主题 / 观众 / 风格 / 配色 / 节奏 / 结构 / 时长 / 字幕.
 4. Script with timecodes:
@@ -37,11 +39,25 @@ If no topic is given, propose 3 candidates with one sentence each; don't start w
 9. Pinned comment: repo URL if any, one question, next hook.
 10. Publish checklist: self-made/original; AI declaration; original declaration; no unauthorized image, audio, or text; no invented data; an own skill/plugin is open-source and its URL appears in the video, description, and pinned comment; no bought traffic; no false official claim.
 
+## TUI short film mode (3:20–3:45)
+
+Use when the chosen format is TUI 短片 / AI 视角. Do not apply the tutorial timecodes blindly.
+
+1. Reference research (required): read 2–3 个同风格 B站 videos' descriptions and pinned comments; open the linked GitHub repos; record BVID, title, author, views, duration, repo, license, music, tools/models, credits, and “可学/不可学”. If no references are provided, search B站/GitHub; if unavailable, write “待验证” and don't invent links.
+2. Learn a pattern, not a copy: no Mili/`world.execute(me)`/`world.search(you)` or other reference music/lyrics; no reference characters, art, titles, or exact storyboards. No-license repos are study-only; MIT repos keep copyright/license/attribution; CC BY-NC-SA art is non-commercial/share-alike and must not be used in monetized content.
+3. Music: only user-approved `AI背景音乐` or CC0/licensed audio; write track, artist, license, source. If music license is unknown, mark “待验证” and do not publish.
+4. Story beats (skeleton, adjust to the music): 0:00–0:15 TUI boot/hook; 0:15–1:10 setup; 1:10–2:10 turn; 2:10–3:10 climax; 3:10–3:45 credits/next hook. Keep one core idea; don't pad.
+5. Visual: code-rendered TUI (Canvas 2D/WebGL/SVG/HTML + headless browser + FFmpeg), DSH/terminal UI, AI voice, no stock footage; 1080p default, 4K60 optional only if render time allows; 1 hour human work max. AI image/video must be disclosed and licensed.
+6. Credits are part of the deliverable: music (title/artist/license/source), code repo/license, AI models/tools, characters/art license, inspiration BVIDs, “非官方/与谁无关”, flashing warning if any, original + AI declarations. Put them in the video end, description, and pinned comment/credits block.
+7. Open-source: own TUI code/prompts under MIT; use open-source repos with license and attribution; never claim a reference repo as your own. If the user's own skill/plugin appears, follow the existing open-source URL rule.
+8. Output: reference table (what to learn / what not to copy), 8-field production card, claim/evidence, beats, credits, three titles, cover, description, tags, pinned comment, checklist. Mark missing licenses/evidence as blockers.
+
 ## Hard rules
 
 - The upload must mark the video self-made/original. Also disclose AI-generated content. Original means self-created, not copied or reposted; it does not mean AI was not used.
 - If an own skill/plugin is shown: it must be open-source, installable, and tested. Say “已开源”; put the repo URL in the video picture, description, and pinned comment. If it is not finished, tested, or open-sourced, do not present it as released.
-- Keep 2:35–2:50. If the topic needs a longer tutorial, output a short hook plus a separate long-form outline; do not pad the short video.
+- Tutorial/work-memory: keep 2:35–2:50. TUI short film: keep 3:20–3:45 (default 3:20–3:40). If the topic needs a longer tutorial, output a short hook plus a separate long-form outline; do not pad.
+- TUI short film: no Mili/reference music/lyrics/characters/art/titles; no unlicensed music/art/code; credits and source links are mandatory; 4K60 is optional, not a promise.
 - Chinese, short sentences, concrete. Remove empty AI phrases and generic encouragement.
 - Do not show another creator's plugin as the user's own; do not claim another creator's endorsement.
 - The skill only creates the script and checklist. The user or agent publishes.
@@ -50,17 +66,21 @@ If no topic is given, propose 3 candidates with one sentence each; don't start w
 
 Use this order:
 
-1. 8-field production card.
-2. Claim and evidence.
-3. Script with timecodes.
-4. Three titles.
-5. Cover text.
-6. Description.
-7. Tags.
-8. Pinned comment.
-9. Publish checklist.
-10. Open questions that block production.
+1. Format and (for TUI) reference table: BVID/repo/license/music/tools/“可学·不可学”.
+2. 8-field production card.
+3. Claim and evidence.
+4. Script with timecodes or TUI beats.
+5. TUI credits (music/code/tools/art/inspiration/declarations) if applicable.
+6. Three titles.
+7. Cover text.
+8. Description.
+9. Tags.
+10. Pinned comment.
+11. Publish checklist.
+12. Open questions that block production.
 
 ## Example prompt
 
 “用 dsh-video-script 给这个选题出脚本卡：DeepSeek Harness 工作记忆插件，AI 怎么记住一个开源项目；时长 2:40；展示自己的插件，仓库 https://github.com/mystudy202607/dsh-work-memory；本期没有 48h 数据。”
+
+“用 dsh-video-script 的 TUI 模式给这个选题出脚本卡：如果工作记忆会做梦；参考本地 `B站TUI短片_参考库.md` 的 2–3 个例子；音乐只用已授权 BGM；代码/提示词用 MIT 开源；默认 1080p，3:20–3:40。”
